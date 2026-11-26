@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallora — Wallpapers for Every Screen</title>
+<meta name="description" content="Explore beautiful wallpapers for your phone and desktop. Discover nature, aesthetic, cars, space and more.">
+<meta name="keywords" content="wallpapers, HD wallpapers, phone wallpapers, desktop wallpapers, aesthetic, nature, space, cars">
+<meta name="theme-color" content="#10111b">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#10111b;--surface:#191b28;--text:#f8f8ff;--muted:#a8a9bc;--accent:#a78bfa;--line:#ffffff15}
+body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#10111be8;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:1.4rem;letter-spacing:-.5px}.logo span{color:var(--accent)}
+nav{display:flex;gap:24px;color:var(--muted);font-size:.94rem}
+nav a:hover{color:white}
+.hero{max-width:1200px;margin:auto;padding:76px 24px 44px;text-align:center}
+.pill{display:inline-block;border:1px solid #a78bfa55;background:#a78bfa15;color:#d6c8ff;padding:7px 13px;border-radius:99px;font-size:.83rem;margin-bottom:20px}
+h1{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.07;letter-spacing:-2px;margin-bottom:16px}
+.grad{background:linear-gradient(90deg,#c4b5fd,#f0abfc,#93c5fd);color:transparent;background-clip:text}
+.hero p{color:var(--muted);max-width:650px;margin:auto;line-height:1.7}
+.search{display:flex;max-width:590px;margin:28px auto 0;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:13px 14px;font-size:1rem}
+.search button{background:linear-gradient(135deg,#8b5cf6,#c084fc);color:white;border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+main{max-width:1200px;margin:auto;padding:10px 24px 70px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:20px 0 22px;gap:16px}
+.section-title h2{font-size:1.65rem}.section-title p{color:var(--muted);font-size:.93rem;margin-top:5px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.cat{cursor:pointer;border:1px solid var(--line);background:#ffffff07;color:var(--muted);padding:9px 15px;border-radius:99px}
+.cat:hover,.cat.active{background:#a78bfa20;border-color:#a78bfa70;color:#ddd0ff}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wall{position:relative;border-radius:17px;overflow:hidden;background:#222638;min-height:300px;aspect-ratio:4/5;border:1px solid #ffffff12}
+.wall img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .45s}
+.wall:hover img{transform:scale(1.06)}
+.overlay{position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent 55%);display:flex;flex-direction:column;justify-content:end;padding:17px;opacity:.98}
+.wall-title{font-weight:700;font-size:1.02rem}.wall-cat{font-size:.82rem;color:#ddd;margin-top:5px}
+.download{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:#ffffffeb;color:#171722;border:0;padding:9px 13px;border-radius:9px;font-weight:700;width:max-content;cursor:pointer}
+.download:hover{background:#dcd0ff}
+.no-results{display:none;text-align:center;padding:35px;color:var(--muted)}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted);font-size:.9rem}
+@media(max-width:850px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.nav{padding:15px 18px}nav{gap:13px;font-size:.86rem}nav a:last-child{display:none}.hero{padding:55px 18px 35px}main{padding:8px 18px 50px}.gallery{grid-template-columns:1fr 1fr;gap:11px}.wall{aspect-ratio:3/4;min-height:200px}.overlay{padding:11px}.wall-title{font-size:.9rem}.download{font-size:.8rem;padding:8px 10px}.section-title h2{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<a class="logo" href="#">🌙 Wall<span>ora</span></a>
+<nav><a href="#gallery">Explore</a><a href="#categories">Categories</a><a href="#about">About</a></nav>
+</div>
+</header>
+<section class="hero">
+<div class="pill">✦ Find your next screen vibe</div>
+<h1>Make your screen<br><span class="grad">beautiful.</span></h1>
+<p>Explore wallpapers for every mood. Find your favourite, preview it, and save it for your screen.</p>
+<div class="search"><input id="search" type="search" placeholder="Search nature, sunset, space..."><button id="searchBtn">Search</button></div>
+</section>
+<main id="gallery">
+<div class="section-title"><div><h2>Explore Wallpapers</h2><p>Fresh inspiration for your screen.</p></div></div>
+<div class="categories" id="categories">
+<button class="cat active" data-cat="all">All</button><button class="cat" data-cat="nature">Nature</button><button class="cat" data-cat="aesthetic">Aesthetic</button><button class="cat" data-cat="space">Space</button><button class="cat" data-cat="cars">Cars</button><button class="cat" data-cat="flowers">Flowers</button><button class="cat" data-cat="city">City</button>
+</div>
+<div class="gallery" id="grid">
+<article class="wall" data-cat="nature" data-name="mountain lake nature"><img loading="lazy" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85" alt="Mountain landscape"><div class="overlay"><div class="wall-title">Mountain Dreams</div><div class="wall-cat">Nature</div><a class="download" href="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=max&w=1800&q=95" target="_blank" rel="noopener" download>↓ View / Save</a></div></article>
+<article class="wall" data-cat="aesthetic" data-name="pink sunset sky aesthetic"><img loading="lazy" src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=85" alt="Green botanical aesthetic"><div class="overlay"><div class="wall-title">Botanical Calm</div><div class="wall-cat">Aesthetic</div><a class="download" href="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=max&w=1800&q=95" target="_blank" rel="noopener">↓ View / Save</a></div></article>
+<article class="wall" data-cat="space" data-name="space galaxy stars"><img loading="lazy" src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85" alt="Galaxy and stars"><div class="overlay"><div class="wall-title">Cosmic Wonder</div><div class="wall-cat">Space</div><a class="download" href="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=max&w=1800&q=95" target="_blank" rel="noopener">↓ View / Save</a></div></article>
+<article class="wall" data-cat="cars" data-name="car road automotive"><img loading="lazy" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Car wallpaper" onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85'"><div class="overlay"><div class="wall-title">Road Legend</div><div class="wall-cat">Cars</div><a class="download" href="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=max&w=1800&q=95" target="_blank" rel="noopener">↓ View / Save</a></div></article>
+<article class="wall" data-cat="flowers" data-name="flower blossom pink"><img loading="lazy" src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=900&q=85" alt="Flowers" onerror="this.src='https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=900&q=85'"><div class="overlay"><div class="wall-title">Flower Mood</div><div class="wall-cat">Flowers</div><a class="download" href="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=max&w=1800&q=95" target="_blank" rel="noopener">↓ View / Save</a></div></article>
+<article class="wall" data-cat="city" data-name="city night urban"><img loading="lazy" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="City at night"><div class="overlay"><div class="wall-title">City Lights</div><div class="wall-cat">City</div><a class="download" href="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=max&w=1800&q=95" target="_blank" rel="noopener">↓ View / Save</a></div></article>
+</div>
+<div class="no-results" id="empty">No wallpapers found. Try a different search.</div>
+</main>
+<footer id="about">Wallora © 2026 · Made for wallpaper lovers ✨<br><small>Image previews are served from Unsplash. Please check each image's license before republishing.</small></footer>
+<script>
+let category='all';
+const cards=[...document.querySelectorAll('.wall')];
+function update(){
+ const q=document.querySelector('#search').value.toLowerCase().trim();let count=0;
+ cards.forEach(c=>{const ok=(category==='all'||c.dataset.cat===category)&&(!q||c.dataset.name.includes(q)||c.innerText.toLowerCase().includes(q));c.style.display=ok?'block':'none';if(ok)count++;});
+ document.querySelector('#empty').style.display=count?'none':'block';
+}
+document.querySelectorAll('.cat').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.cat.active').classList.remove('active');b.classList.add('active');category=b.dataset.cat;update()}));
+document.querySelector('#search').addEventListener('input',update);
+document.querySelector('#searchBtn').addEventListener('click',update);
+</script>
+</body>
+</html>
